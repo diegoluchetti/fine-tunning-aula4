@@ -25,7 +25,7 @@ def test_pipeline_smoke_generates_artifacts(tmp_path: Path):
 
 
 def test_build_dashboard_creates_html(tmp_path: Path):
-    run_dir = tmp_path / "run"
+    run_dir = tmp_path / "smoke-run"
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "metrics_epoch.csv").write_text("epoch,loss\n1,0.5\n", encoding="utf-8")
 
@@ -33,3 +33,6 @@ def test_build_dashboard_creates_html(tmp_path: Path):
 
     assert output_path.exists()
     assert output_path.suffix == ".html"
+    assert output_path.name == "smoke-run.html"
+    html = output_path.read_text(encoding="utf-8")
+    assert "Run ID: smoke-run" in html

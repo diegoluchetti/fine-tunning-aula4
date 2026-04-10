@@ -8,12 +8,12 @@ This repository contains a minimal fine-tuning pipeline and smoke tests.
 2. In Colab, set runtime to Python 3 and enable GPU when available.
 3. Install dependencies in a cell, for example:
    `!pip install -e .`
-4. Run the notebook cells in order to execute the fine-tuning workflow.
+4. Run notebook cells to execute the smoke pipeline and generate artifacts.
 
 ## Run Fine-Tuning with 9router
 
 1. Ensure your project files are available in your 9router workspace.
 2. Start a Python environment with the required dependencies installed.
-3. Execute the smoke pipeline entrypoint:
-   `python -m ft_pipeline.run_pipeline`
+3. Execute the current smoke pipeline entrypoint:
+   `python -c "from ft_pipeline.run_pipeline import run_smoke; from pathlib import Path; print(run_smoke(Path('.')))" `
 4. Review generated artifacts under the run output directory.

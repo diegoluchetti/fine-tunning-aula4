@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 from ft_pipeline.config import load_config
+from ft_pipeline.dashboard import build_dashboard
 from ft_pipeline.run_pipeline import run_smoke
 
 
@@ -21,3 +22,14 @@ def test_pipeline_smoke_generates_artifacts(tmp_path: Path):
     payload = json.loads((run_dir / "test_metrics.json").read_text(encoding="utf-8"))
     assert "accuracy" in payload
     assert "confusion_matrix" in payload
+
+
+def test_build_dashboard_creates_html(tmp_path: Path):
+    run_dir = tmp_path / "run"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "metrics_epoch.csv").write_text("epoch,loss\n1,0.5\n", encoding="utf-8")
+
+    output_path = build_dashboard(run_dir, tmp_path / "dashboard")
+
+    assert output_path.exists()
+    assert output_path.suffix == ".html"

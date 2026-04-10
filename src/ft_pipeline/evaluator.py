@@ -2,9 +2,15 @@ from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_f
 
 
 EVALUATION_LABELS = ["functional", "non_functional"]
+ALLOWED_LABELS = set(EVALUATION_LABELS)
 
 
 def compute_metrics(y_true, y_pred):
+    unknown_labels = sorted((set(y_true) | set(y_pred)) - ALLOWED_LABELS)
+    if unknown_labels:
+        unknown_labels_str = ", ".join(unknown_labels)
+        raise ValueError(f"Unknown labels found: {unknown_labels_str}")
+
     precision_macro, recall_macro, f1_macro, _ = precision_recall_fscore_support(
         y_true,
         y_pred,

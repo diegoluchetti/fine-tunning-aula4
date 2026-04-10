@@ -13,7 +13,11 @@ def test_load_config_reads_baseline():
 
 def test_pipeline_smoke_generates_artifacts(tmp_path: Path):
     run_dir = run_smoke(tmp_path)
+    assert run_dir == tmp_path / "runs" / "smoke-run"
     assert (run_dir / "metrics_epoch.csv").exists()
     assert (run_dir / "test_metrics.json").exists()
+    metrics_csv = (run_dir / "metrics_epoch.csv").read_text(encoding="utf-8")
+    assert "epoch,loss" in metrics_csv
     payload = json.loads((run_dir / "test_metrics.json").read_text(encoding="utf-8"))
     assert "accuracy" in payload
+    assert "confusion_matrix" in payload

@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 
 
-def write_smoke_artifacts(run_dir: Path) -> None:
+def write_smoke_artifacts(run_dir: Path | str) -> None:
+    run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
 
     metrics_path = run_dir / "metrics_epoch.csv"

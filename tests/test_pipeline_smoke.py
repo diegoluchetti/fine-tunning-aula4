@@ -36,3 +36,10 @@ def test_build_dashboard_creates_html(tmp_path: Path):
     assert output_path.name == "smoke-run.html"
     html = output_path.read_text(encoding="utf-8")
     assert "Run ID: smoke-run" in html
+
+
+def test_readme_mentions_colab_and_9router():
+    readme_path = Path(__file__).resolve().parents[1] / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    assert "Google Colab" in readme
+    assert "9router" in readme
